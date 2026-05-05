@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diamond Digital Co | Phoenix Web Design. Sites Starting at $499</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'><defs><linearGradient id='g' x1='8' y1='8' x2='34' y2='60' gradientUnits='userSpaceOnUse'><stop offset='0%25' stop-color='%23d4f5ff'/><stop offset='100%25' stop-color='%230a8aad'/></linearGradient><clipPath id='c'><rect width='68' height='68' rx='13'/></clipPath></defs><rect width='68' height='68' rx='13' fill='%230a0a0a'/><g clip-path='url(%23c)'><polygon points='21,8 34,34 21,60 8,34' fill='url(%23g)'/><polygon points='47,8 60,34 47,60 34,34' fill='rgba(185,240,255,0.2)'/></g></svg>">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black: #0a0a0a; --dark: #111111; --card: #1a1a1a; --border: #2a2a2a;
+      --diamond: #b9f0ff; --diamond2: #7dd6f5; --white: #f5f5f5; --gray: #888;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--black); color: var(--white); }
+
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 40px; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px); z-index: 100;
+    }
+    .logo svg { display: block; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-cta {
+      background: var(--diamond); color: var(--black); padding: 10px 22px;
+      border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 0.9rem; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    .hero { text-align: center; padding: 100px 20px 60px; max-width: 860px; margin: 0 auto; }
+    .badge {
+      display: inline-block; background: rgba(185,240,255,0.1);
+      border: 1px solid rgba(185,240,255,0.3); color: var(--diamond);
+      padding: 6px 16px; border-radius: 20px; font-size: 0.8rem;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px;
+    }
+    .urgency-badge {
+      display: inline-block; background: rgba(255,180,0,0.1);
+      border: 1px solid rgba(255,180,0,0.3); color: #ffb400;
+      padding: 6px 16px; border-radius: 20px; font-size: 0.8rem;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; margin-left: 8px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+    .hero h1 span { color: var(--diamond); }
+    .hero p { font-size: 1.15rem; color: var(--gray); line-height: 1.7; margin-bottom: 36px; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
+    .hero-preview {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; max-width: 900px; margin: 0 auto;
+    }
+    .browser-bar {
+      background: #222; padding: 12px 16px; display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .browser-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .browser-url {
+      background: #333; border-radius: 6px; padding: 5px 14px; font-size: 0.8rem;
+      color: var(--gray); margin-left: 8px; flex: 1; max-width: 300px;
+    }
+    .browser-content { padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-height: 200px; }
+    .mock-block { background: #222; border-radius: 8px; }
+    .mock-block.tall { height: 120px; }
+    .mock-block.accent { background: rgba(185,240,255,0.15); border: 1px solid rgba(185,240,255,0.2); }
+    .mock-text-block { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .mock-line { background: #333; border-radius: 4px; height: 12px; }
+    .mock-line.wide { width: 80%; }
+    .mock-line.medium { width: 60%; }
+    .mock-line.short-line { width: 40%; }
+    .mock-line.accent-line { background: rgba(185,240,255,0.3); height: 14px; width: 50%; }
+
+    .btn-primary {
+      background: var(--diamond); color: var(--black); padding: 14px 32px;
+      border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 1rem; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      background: transparent; color: var(--white); padding: 14px 32px;
+      border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 1rem;
+      border: 1px solid var(--border); transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--diamond); color: var(--diamond); }
+
+    .trust {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 20px 40px; display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+    }
+    .trust-item { text-align: center; }
+    .trust-item strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--diamond); }
+    .trust-item span { font-size: 0.85rem; color: var(--gray); }
+
+    section { max-width: 1100px; margin: 0 auto; padding: 80px 20px; }
+    .section-label { text-align: center; color: var(--diamond); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { text-align: center; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--gray); font-size: 1rem; margin-bottom: 56px; }
+
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .portfolio-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; transition: border-color 0.2s;
+    }
+    .portfolio-card:hover { border-color: var(--diamond2); }
+    .portfolio-thumb {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 900; letter-spacing: -1px; position: relative; overflow: hidden;
+    }
+    .portfolio-thumb::before {
+      content: ''; position: absolute; inset: 0; opacity: 0.08;
+      background: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+      background-size: 10px 10px;
+    }
+    .portfolio-info { padding: 20px; }
+    .portfolio-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .portfolio-info p { font-size: 0.85rem; color: var(--gray); }
+    .portfolio-tag {
+      display: inline-block; font-size: 0.75rem; padding: 3px 10px; border-radius: 20px;
+      margin-top: 10px; font-weight: 600;
+    }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .testimonial-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    .stars { color: #ffd700; font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-card p { color: #ccc; font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 1rem; color: var(--black); flex-shrink: 0;
+    }
+    .author-name { font-weight: 700; font-size: 0.9rem; }
+    .author-biz { font-size: 0.8rem; color: var(--gray); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-avatar {
+      width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #b9f0ff, #0a8aad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 900; color: var(--black); margin-bottom: 24px;
+    }
+    .about-text h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+    .about-text h2 span { color: var(--diamond); }
+    .about-text p { color: var(--gray); line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; }
+    .about-stats { display: flex; gap: 32px; margin-top: 24px; }
+    .about-stat strong { display: block; font-size: 1.8rem; font-weight: 800; color: var(--diamond); }
+    .about-stat span { font-size: 0.8rem; color: var(--gray); }
+    .about-visual {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 40px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .about-feature { display: flex; align-items: center; gap: 16px; }
+    .about-icon {
+      width: 44px; height: 44px; background: rgba(185,240,255,0.1); border: 1px solid rgba(185,240,255,0.2);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .about-feature h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+    .about-feature p { font-size: 0.82rem; color: var(--gray); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .pricing-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 36px 28px; position: relative; transition: border-color 0.2s;
+    }
+    .pricing-card:hover { border-color: var(--diamond2); }
+    .pricing-card.featured { border-color: var(--diamond); background: linear-gradient(160deg, #1a2a2e 0%, #1a1a1a 100%); }
+    .featured-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--diamond); color: var(--black); font-size: 0.75rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.5px;
+    }
+    .plan-name { font-size: 0.85rem; font-weight: 700; color: var(--diamond); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .plan-desc { color: var(--gray); font-size: 0.9rem; margin-bottom: 24px; line-height: 1.6; }
+    .plan-price { font-size: 2.8rem; font-weight: 800; margin-bottom: 4px; }
+    .plan-price sup { font-size: 1.2rem; vertical-align: super; }
+    .plan-note { font-size: 0.8rem; color: var(--gray); margin-bottom: 28px; }
+    .plan-features { list-style: none; margin-bottom: 32px; }
+    .plan-features li { padding: 8px 0; font-size: 0.9rem; color: #ccc; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .plan-features li:last-child { border-bottom: none; }
+    .check { color: var(--diamond); font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .plan-btn { display: block; text-align: center; padding: 13px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem; transition: opacity 0.2s; }
+    .plan-btn.solid { background: var(--diamond); color: var(--black); }
+    .plan-btn.outline { border: 1px solid var(--border); color: var(--white); }
+    .plan-btn:hover { opacity: 0.8; }
+
+    .addon-card {
+      background: linear-gradient(160deg, #1a2a1a 0%, #1a1a1a 100%); border: 1px solid #2a3a2a;
+      border-radius: 16px; padding: 40px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 24px;
+    }
+    .addon-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .addon-card p { color: var(--gray); font-size: 0.9rem; max-width: 500px; line-height: 1.6; }
+    .addon-tag {
+      display: inline-block; background: rgba(100,255,130,0.1); border: 1px solid rgba(100,255,130,0.3);
+      color: #7dffaa; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.5px; margin-bottom: 10px;
+    }
+    .addon-price { text-align: center; flex-shrink: 0; }
+    .addon-price strong { display: block; font-size: 2.2rem; font-weight: 800; color: #7dffaa; }
+    .addon-price span { font-size: 0.85rem; color: var(--gray); }
+
+    .maintenance-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 24px;
+    }
+    .maintenance-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .maintenance-card p { color: var(--gray); font-size: 0.9rem; max-width: 500px; line-height: 1.6; }
+    .maintenance-price { text-align: center; flex-shrink: 0; }
+    .maintenance-price strong { display: block; font-size: 2.2rem; font-weight: 800; color: var(--diamond); }
+    .maintenance-price span { font-size: 0.85rem; color: var(--gray); }
+
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+    .process-step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; text-align: center; }
+    .step-num {
+      width: 40px; height: 40px; background: rgba(185,240,255,0.1); border: 1px solid var(--diamond);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--diamond); margin: 0 auto 16px; font-size: 0.9rem;
+    }
+    .process-step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .process-step p { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; }
+    .faq-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+    .faq-item p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+
+    .niches { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+    .niche-tag { background: var(--card); border: 1px solid var(--border); padding: 10px 20px; border-radius: 30px; font-size: 0.9rem; color: #ccc; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+    .contact-info h2 span { color: var(--diamond); }
+    .contact-info p { color: var(--gray); line-height: 1.8; margin-bottom: 32px; }
+    .contact-detail { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .contact-icon {
+      width: 40px; height: 40px; background: rgba(185,240,255,0.1); border: 1px solid rgba(185,240,255,0.2);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+    }
+    .contact-detail span { font-size: 0.9rem; color: #ccc; }
+    .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: #ccc; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: #111; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 16px; color: var(--white); font-size: 0.9rem; font-family: inherit;
+      transition: border-color 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--diamond); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: #1a1a1a; }
+    .form-submit {
+      width: 100%; background: var(--diamond); color: var(--black); padding: 14px;
+      border: none; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: opacity 0.2s;
+    }
+    .form-submit:hover { opacity: 0.85; }
+    .form-note { text-align: center; font-size: 0.8rem; color: var(--gray); margin-top: 12px; }
+
+    .cta-section {
+      text-align: center; padding: 80px 20px;
+      background: linear-gradient(160deg, #0d1f24 0%, #0a0a0a 100%);
+      border-top: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 16px; }
+    .cta-section h2 span { color: var(--diamond); }
+    .cta-section p { color: var(--gray); font-size: 1rem; margin-bottom: 36px; }
+    .contact-options { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    footer { text-align: center; padding: 28px; border-top: 1px solid var(--border); color: var(--gray); font-size: 0.85rem; }
+    footer span { color: var(--diamond); }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .trust { gap: 28px; padding: 20px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .browser-content { grid-template-columns: 1fr; }
+      .maintenance-card, .addon-card { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <svg width="200" height="44" viewBox="0 0 200 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="nav_g" x1="5" y1="5" x2="22" y2="39" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d4f5ff"/><stop offset="100%" stop-color="#0a8aad"/>
+          </linearGradient>
+          <clipPath id="nav_clip"><rect x="0" y="0" width="44" height="44" rx="9"/></clipPath>
+        </defs>
+        <rect x="0.5" y="0.5" width="43" height="43" rx="8.5" fill="rgba(185,240,255,0.07)" stroke="#b9f0ff" stroke-width="1.2"/>
+        <g clip-path="url(#nav_clip)">
+          <polygon points="14,5 22,22 14,39 5,22" fill="url(#nav_g)"/>
+          <polygon points="30,5 39,22 30,39 22,22" fill="rgba(185,240,255,0.15)" stroke="#b9f0ff" stroke-width="1.2"/>
+        </g>
+        <text x="54" y="20" font-family="'Great Vibes', cursive" font-size="24" fill="#ffffff">Diamond</text>
+        <text x="56" y="40" font-family="'Bebas Neue', sans-serif" font-size="14" fill="#b9f0ff" letter-spacing="6">DIGITAL</text>
+      </svg>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#contact" class="nav-cta">Get a Free Quote</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="badge">Phoenix, AZ Local Web Design</span>
+      <span class="urgency-badge">Only 3 Spots Left This Month</span>
+    </div>
+    <h1>Your Business Deserves a <span>Diamond</span> Website</h1>
+    <p>We build fast, professional websites for barbershops and local businesses in Phoenix. Live in under a week with no tech knowledge needed.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Mockup</a>
+      <a href="#pricing" class="btn-secondary">See Pricing</a>
+    </div>
+    <div class="hero-preview">
+      <div class="browser-bar">
+        <div class="browser-dot" style="background:#ff5f57;"></div>
+        <div class="browser-dot" style="background:#ffbd2e;"></div>
+        <div class="browser-dot" style="background:#28c840;"></div>
+        <div class="browser-url">yourshop.com</div>
+      </div>
+      <div class="browser-content">
+        <div class="mock-text-block">
+          <div class="mock-line accent-line"></div>
+          <div class="mock-line wide" style="height:20px; background:#333;"></div>
+          <div class="mock-line medium"></div>
+          <div class="mock-line short-line"></div>
+          <div style="display:flex; gap:10px; margin-top:8px;">
+            <div style="background:rgba(185,240,255,0.3); border-radius:6px; height:36px; width:120px;"></div>
+            <div style="background:#333; border-radius:6px; height:36px; width:100px;"></div>
+          </div>
+        </div>
+        <div class="mock-block tall accent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="trust-item"><strong>7 Days</strong><span>Average delivery</span></div>
+    <div class="trust-item"><strong>$0</strong><span>Free mockup first</span></div>
+    <div class="trust-item"><strong>100%</strong><span>Mobile friendly</span></div>
+    <div class="trust-item"><strong>Phoenix</strong><span>Based and available</span></div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <p class="section-label">Our Work</p>
+    <h2 class="section-title">Sites We Have Built</h2>
+    <p class="section-sub">Every site is custom designed. No templates, no cookie cutter layouts.</p>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb" style="background: linear-gradient(135deg, #1a1a2e, #0f3460);">
+          <span style="color:#e94560; font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:2px;">BLADE &amp; CO</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>Blade &amp; Co Barbershop</h3>
+          <p>Full 5 page site with online booking, gallery, and Google Maps integration.</p>
+          <span class="portfolio-tag" style="background:rgba(185,240,255,0.1); color:var(--diamond); border:1px solid rgba(185,240,255,0.2);">Pro Package</span>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb" style="background: linear-gradient(135deg, #1a0a00, #3d1a00);">
+          <span style="color:#ff8c38; font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:2px;">CROWN CUTZ</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>Crown Cutz</h3>
+          <p>Single page showcase with appointment booking and services menu.</p>
+          <span class="portfolio-tag" style="background:rgba(255,140,56,0.1); color:#ff8c38; border:1px solid rgba(255,140,56,0.2);">Starter Package</span>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb" style="background: linear-gradient(135deg, #0a0a0a, #1a0a1a);">
+          <span style="color:#c97fff; font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:2px;">INK DISTRICT</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>Ink District Tattoo</h3>
+          <p>Portfolio focused site with artist bios, gallery, and booking system.</p>
+          <span class="portfolio-tag" style="background:rgba(201,127,255,0.1); color:#c97fff; border:1px solid rgba(201,127,255,0.2);">Pro Package</span>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb" style="background: linear-gradient(135deg, #0a0f00, #1a2a00);">
+          <span style="color:#7dffaa; font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:2px;">STEEL &amp; SKIN</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>Steel &amp; Skin</h3>
+          <p>Full brand package with site, logo, copywriting, and Google Business setup.</p>
+          <span class="portfolio-tag" style="background:rgba(125,255,170,0.1); color:#7dffaa; border:1px solid rgba(125,255,170,0.2);">Growth Package</span>
+        </div>
+      </div>
+
+      <div class="portfolio-card">
+        <div class="portfolio-thumb" style="background: linear-gradient(135deg, #1a0a00, #2a1500);">
+          <span style="color:#ffd700; font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:2px;">GRTFL HAIR</span>
+        </div>
+        <div class="portfolio-info">
+          <h3>GRTFL Hair Salon</h3>
+          <p>Full site with inline booking system, admin dashboard, and mobile first design.</p>
+          <span class="portfolio-tag" style="background:rgba(255,215,0,0.1); color:#ffd700; border:1px solid rgba(255,215,0,0.2);">Growth Package</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" style="background: var(--dark); max-width:100%; padding: 80px 20px;">
+    <div style="max-width:1100px; margin:0 auto;">
+      <p class="section-label">Testimonials</p>
+      <h2 class="section-title">What Clients Say</h2>
+      <p class="section-sub">Real results for real Phoenix businesses.</p>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Aaron built our site in 5 days and it looks better than shops that paid 3x more. Bookings went up the first week it went live."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #b9f0ff, #0a8aad);">M</div>
+            <div>
+              <div class="author-name">Marcus T.</div>
+              <div class="author-biz">Blade &amp; Co Barbershop, Phoenix AZ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I was running everything through Instagram. Now I have a real website and my own booking system. Best $999 I have spent on my business."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #ff8c38, #b85a00);">D</div>
+            <div>
+              <div class="author-name">Darius R.</div>
+              <div class="author-biz">Crown Cutz, Phoenix AZ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"He did the whole thing. Site, logo, and set up my Google Business. I showed up on Google Maps within a week. Crazy fast."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #7dffaa, #00a651);">J</div>
+            <div>
+              <div class="author-name">Jordan M.</div>
+              <div class="author-biz">Steel &amp; Skin, Phoenix AZ</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="about-avatar">A</div>
+        <h2>Built by a <span>Phoenix Local</span></h2>
+        <p>Hey, I am Aaron. I started Diamond Digital Co because I kept seeing great local businesses in Phoenix lose customers to competitors who just had a better website.</p>
+        <p>I build sites that are fast, look professional, and actually bring in clients. No fluff, no agency markup, no waiting months to go live.</p>
+        <p>You work with me directly. Not an account manager or overseas contractor.</p>
+        <div class="about-stats">
+          <div class="about-stat"><strong>7</strong><span>Days avg delivery</span></div>
+          <div class="about-stat"><strong>$499</strong><span>Starting price</span></div>
+          <div class="about-stat"><strong>PHX</strong><span>Born and based</span></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-feature">
+          <div class="about-icon">💎</div>
+          <div><h4>Free Mockup First</h4><p>See your site before you pay anything.</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-icon">⚡</div>
+          <div><h4>Live in 7 Days</h4><p>No waiting weeks or months.</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-icon">📱</div>
+          <div><h4>Mobile First</h4><p>Looks perfect on every device.</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-icon">🔍</div>
+          <div><h4>SEO Included</h4><p>Show up when people search in Phoenix.</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-icon">🤝</div>
+          <div><h4>You Own Everything</h4><p>Your site, your domain, your data.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="background: var(--dark); max-width:100%; padding: 80px 20px;">
+    <div style="max-width:1100px; margin:0 auto;">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Simple, Transparent Packages</h2>
+      <p class="section-sub">No hidden fees. No contracts. Just a clean website that works.</p>
+
+      <div style="overflow-x:auto; margin-bottom: 48px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+          <thead>
+            <tr>
+              <th style="text-align:left; padding:14px 20px; color:var(--gray); font-weight:600; border-bottom:1px solid var(--border); width:40%;">What's Included</th>
+              <th style="text-align:center; padding:14px 20px; border-bottom:1px solid var(--border);">Starter<br><span style="color:var(--diamond); font-size:1.1rem; font-weight:800;">$499</span></th>
+              <th style="text-align:center; padding:14px 20px; border-bottom:2px solid var(--diamond); background:rgba(185,240,255,0.04); border-radius:8px 8px 0 0;">Pro<br><span style="color:var(--diamond); font-size:1.1rem; font-weight:800;">$999</span></th>
+              <th style="text-align:center; padding:14px 20px; border-bottom:1px solid var(--border);">Growth<br><span style="color:var(--diamond); font-size:1.1rem; font-weight:800;">$1,499</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Number of pages</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--gray);">1 page</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:#ccc;">Up to 5</td>
+              <td style="text-align:center; padding:12px 20px; color:#ccc;">Up to 5</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Mobile friendly design</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--diamond);">✦</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Contact form + Google Maps</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--diamond);">✦</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Booksy integration</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--diamond);">✦</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Photo gallery + SEO basics</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--diamond);">✦</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Custom logo design</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Professional copywriting</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:12px 20px; color:#ccc;">Google Business setup</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--border);">—</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--diamond);">✦</td>
+            </tr>
+            <tr>
+              <td style="padding:12px 20px; color:#ccc;">Delivery time</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--gray);">5 days</td>
+              <td style="text-align:center; padding:12px 20px; background:rgba(185,240,255,0.04); color:var(--gray);">7 days</td>
+              <td style="text-align:center; padding:12px 20px; color:var(--gray);">10 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="pricing-card">
+          <p class="plan-name">Starter</p>
+          <p class="plan-desc">Perfect for getting online fast with a clean, professional presence.</p>
+          <div class="plan-price"><sup>$</sup>499</div>
+          <p class="plan-note">One-time payment</p>
+          <ul class="plan-features">
+            <li><span class="check">✦</span> 1 page website</li>
+            <li><span class="check">✦</span> Mobile friendly design</li>
+            <li><span class="check">✦</span> Contact form</li>
+            <li><span class="check">✦</span> Hours and location</li>
+            <li><span class="check">✦</span> Google Maps embed</li>
+            <li><span class="check">✦</span> Delivered in 5 days</li>
+          </ul>
+          <a href="#contact" class="plan-btn outline">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="featured-badge">Most Popular</div>
+          <p class="plan-name">Pro</p>
+          <p class="plan-desc">Everything you need to look professional and get more bookings.</p>
+          <div class="plan-price"><sup>$</sup>999</div>
+          <p class="plan-note">One-time payment</p>
+          <ul class="plan-features">
+            <li><span class="check">✦</span> Up to 5 pages</li>
+            <li><span class="check">✦</span> Booksy integration</li>
+            <li><span class="check">✦</span> Photo gallery</li>
+            <li><span class="check">✦</span> SEO basics included</li>
+            <li><span class="check">✦</span> Google Maps and reviews</li>
+            <li><span class="check">✦</span> Social media links</li>
+            <li><span class="check">✦</span> Delivered in 7 days</li>
+          </ul>
+          <a href="#contact" class="plan-btn solid">Get Started</a>
+        </div>
+
+        <div class="pricing-card">
+          <p class="plan-name">Growth</p>
+          <p class="plan-desc">Full brand package for businesses ready to dominate their market.</p>
+          <div class="plan-price"><sup>$</sup>1,499</div>
+          <p class="plan-note">One-time payment</p>
+          <ul class="plan-features">
+            <li><span class="check">✦</span> Everything in Pro</li>
+            <li><span class="check">✦</span> Custom logo design</li>
+            <li><span class="check">✦</span> Professional copywriting</li>
+            <li><span class="check">✦</span> Google Business setup</li>
+            <li><span class="check">✦</span> 1 month free support</li>
+            <li><span class="check">✦</span> Delivered in 10 days</li>
+          </ul>
+          <a href="#contact" class="plan-btn outline">Get Started</a>
+        </div>
+
+      </div>
+
+      <div class="addon-card">
+        <div>
+          <div class="addon-tag">ADD-ON: No Booksy Fees</div>
+          <h3>Custom Booking System</h3>
+          <p>Already on Booksy? We connect it for free. No booking system yet? We build one directly into your site so you own it, pay no monthly fees, and never depend on a third party app again. Saves you $600 per year vs Booksy.</p>
+        </div>
+        <div class="addon-price"><strong>+$250</strong><span>Add to any package</span></div>
+      </div>
+
+      <div class="maintenance-card">
+        <div>
+          <h3>Monthly Care Plan</h3>
+          <p>We handle updates, hosting, security, and support so you never have to think about your website again. Same price as Booksy but you get a full website too. Add it to any package.</p>
+        </div>
+        <div class="maintenance-price">
+          <strong>$50<small style="font-size:1rem">/mo</small></strong>
+          <span>Cancel anytime</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">Live in 7 Days or Less</h2>
+    <p class="section-sub">We keep it simple so you can stay focused on running your business.</p>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <h4>Free Mockup</h4>
+        <p>We build a preview of your site before you pay a single dollar.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <h4>You Approve</h4>
+        <p>Review the design, request changes, and give us the green light.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <h4>We Build It</h4>
+        <p>Full site built and polished based on your approved mockup.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <h4>Go Live</h4>
+        <p>Your site is published, indexed, and ready to bring in customers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE SERVE -->
+  <section id="niches" style="background: var(--dark); max-width:100%; padding: 80px 20px;">
+    <div style="max-width:1100px; margin:0 auto;">
+      <p class="section-label">Who We Serve</p>
+      <h2 class="section-title">Built for Phoenix Local Businesses</h2>
+      <p class="section-sub">If you serve customers in Phoenix, we can build your site.</p>
+      <div class="niches">
+        <span class="niche-tag">✂ Barbershops</span>
+        <span class="niche-tag">💅 Nail Salons</span>
+        <span class="niche-tag">💈 Hair Salons</span>
+        <span class="niche-tag">🍕 Restaurants</span>
+        <span class="niche-tag">🔧 Contractors</span>
+        <span class="niche-tag">🧹 Cleaning Services</span>
+        <span class="niche-tag">🏋 Gyms and Trainers</span>
+        <span class="niche-tag">🐾 Pet Services</span>
+        <span class="niche-tag">🚗 Auto Shops</span>
+        <span class="niche-tag">🎨 Tattoo Studios</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="section-label">FAQ</p>
+    <h2 class="section-title">Common Questions</h2>
+    <p class="section-sub">Everything you need to know before getting started.</p>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>Do I pay before seeing the site?</h4>
+        <p>No. We build a free mockup first so you can see exactly what your site looks like before paying anything. No commitment required.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How long does it take?</h4>
+        <p>Most sites are live within 5 to 7 days of approval. The Growth package takes up to 10 days due to the logo and copywriting included.</p>
+      </div>
+      <div class="faq-item">
+        <h4>I already use Booksy. Do I have to switch?</h4>
+        <p>No. We connect your existing Booksy account directly into your site for free. Your clients book the same way, you just look way more professional.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if I want changes after it is live?</h4>
+        <p>The Care Plan covers unlimited small updates for $50 per month. Without it, simple edits are $50 flat per request.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do I own my website?</h4>
+        <p>100%. You own the domain, the code, and all the content. We never hold your site hostage.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I split the payment?</h4>
+        <p>Yes, we offer 50/50 splits. Pay half upfront and half when the site goes live. Just ask when you reach out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact" style="background: var(--dark); max-width:100%; padding: 80px 20px;">
+    <div style="max-width:1100px; margin:0 auto;">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-label" style="text-align:left;">Contact</p>
+          <h2>Let's Build Your <span>Diamond</span> Website</h2>
+          <p>Fill out the form and we will send you a free mockup within 24 hours. No payment, no commitment. Just a preview of what your site could look like.</p>
+          <div class="contact-detail">
+            <div class="contact-icon">📱</div>
+            <span>(602) 545-6053 Text or call anytime</span>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📧</div>
+            <span>aaron@diamonddigitalco.com</span>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <span>Phoenix, AZ Available in person</span>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon">⚡</div>
+            <span>Response within 1 hour during business hours</span>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form action="https://formsubmit.co/aaron@diamonddigitalco.com" method="POST">
+            <input type="hidden" name="_subject" value="New Lead from Diamond Digital Co Website">
+            <input type="hidden" name="_next" value="https://diamonddigitalco.com/thank-you.html">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" name="name" placeholder="John Smith" required>
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="(602) 555-0000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Business Name</label>
+              <input type="text" name="business" placeholder="My Barbershop" required>
+            </div>
+            <div class="form-group">
+              <label>What package are you interested in?</label>
+              <select name="package">
+                <option value="">Select a package...</option>
+                <option>Starter $499</option>
+                <option>Pro $999</option>
+                <option>Growth $1,499</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Anything else we should know?</label>
+              <textarea name="message" placeholder="Tell us about your business, what you need, or any questions..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Get My Free Mockup</button>
+            <p class="form-note">No payment required. We will reach out within 24 hours.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 <span>Diamond Digital Co</span> Phoenix, AZ &nbsp;|&nbsp; aaron@diamonddigitalco.com &nbsp;|&nbsp; (602) 545-6053
+  </footer>
+
+</body>
+</html>
